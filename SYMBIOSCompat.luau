@@ -13,9 +13,7 @@ repeat task.wait() until workspace.CurrentCamera and workspace.CurrentCamera.Vie
 local LocalPlayer = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
---========================================================================
 -- theme + tiny builder
---========================================================================
 local C = {
     ground = Color3.fromHex("0a0a0b"), panel = Color3.fromHex("0f0f11"), raise = Color3.fromHex("17171a"),
     ink = Color3.fromHex("f2f2ef"), ink2 = Color3.fromHex("c7c7c2"), label = Color3.fromHex("9a9aa0"),
@@ -36,9 +34,7 @@ local function pad(t, r, b, l) return new("UIPadding", { PaddingTop = UDim.new(0
 local function vlist(g) return new("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, Padding = UDim.new(0, g or 0), SortOrder = Enum.SortOrder.LayoutOrder }) end
 local function track(s) return (s:gsub(".", "%0 ")):gsub(" $", "") end
 
---========================================================================
 -- run the checks
---========================================================================
 local function isfn(v) return type(v) == "function" end
 local hasReq = (syn and isfn(syn.request)) or isfn(http_request) or (fluxus and isfn(fluxus.request)) or isfn(request)
 local hasAsset = isfn(getcustomasset) or isfn(getsynasset)
@@ -76,9 +72,7 @@ local core = isfn(fireproximityprompt) and hasConn and isfn(firesignal)
 local okCount = 0; for _, f in ipairs(feats) do if f[2] then okCount += 1 end end
 local verdict = core and "FULLY SUPPORTED" or "PARTIAL SUPPORT"
 
---========================================================================
 -- GUI
---========================================================================
 local parentGui = (gethui and gethui()) or game:GetService("CoreGui")
 if not parentGui then parentGui = LocalPlayer:WaitForChild("PlayerGui") end
 if parentGui:FindFirstChild("SYMBIOS_COMPAT") then parentGui.SYMBIOS_COMPAT:Destroy() end
