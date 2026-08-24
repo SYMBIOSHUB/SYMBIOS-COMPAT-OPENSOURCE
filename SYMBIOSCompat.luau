@@ -26,7 +26,6 @@ local function pad(t, r, b, l) return new("UIPadding", { PaddingTop = UDim.new(0
 local function vlist(g) return new("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, Padding = UDim.new(0, g or 0), SortOrder = Enum.SortOrder.LayoutOrder }) end
 local function track(s) return (s:gsub(".", "%0 ")):gsub(" $", "") end
 
--- run the checks
 local function isfn(v) return type(v) == "function" end
 local hasReq = (syn and isfn(syn.request)) or isfn(http_request) or (fluxus and isfn(fluxus.request)) or isfn(request)
 local hasAsset = isfn(getcustomasset) or isfn(getsynasset)
@@ -40,27 +39,33 @@ local fns = {
     { "getgenv",             isfn(getgenv),               "core · hub tasks" },
     { "game:HttpGet",        isfn(game.HttpGet),          "loader + image fetch" },
     { "gethui",              isfn(gethui),                "UI parent (CoreGui fallback)" },
-    { "writefile / readfile",hasFiles,                    "save config + tower" },
+    { "writefile / readfile",hasFiles,                    "config · tower · raid autoexec" },
     { "fireproximityprompt", isfn(fireproximityprompt),   "Auto Roll" },
-    { "getconnections",      hasConn,                     "Auto Trait" },
-    { "firesignal",          isfn(firesignal),            "Auto Stop Wave" },
+    { "getconnections",      hasConn,                     "Auto Trait reroll" },
     { "getcustomasset",      hasAsset,                    "logo / custom icons" },
     { "http request",        hasReq,                      "Discord webhook" },
 }
 local feats = {
-    { "Auto Roll",          isfn(fireproximityprompt) },
-    { "Auto Trait",         hasConn },
-    { "Auto Stop Wave",     isfn(firesignal) or hasConn },
-    { "Auto Farm Tower",    hasFiles },
-    { "Auto Potion",        true },
-    { "Auto Upgrade",       true },
-    { "Auto Claim Quest",   true },
-    { "Auto Spin Wheel",    true },
-    { "Save Config",        hasFiles },
-    { "Custom Logo / Icons",hasAsset },
-    { "Discord Webhook",    hasReq },
+    { "Auto Roll",             isfn(fireproximityprompt) },
+    { "Auto Trait Reroll",     hasConn },
+    { "Auto Clone",            true },
+    { "Auto Merchant",         true },
+    { "Auto Raid",             hasFiles },
+    { "Auto Farm Tower",       hasFiles },
+    { "Auto Potion",           true },
+    { "Auto Gold Potion",      true },
+    { "Auto Time Potion",      true },
+    { "Auto Upgrade",          true },
+    { "Auto Claim Quest",      true },
+    { "Auto Claim VIP",        true },
+    { "Auto Claim Battle Pass",true },
+    { "Auto Spin Wheel",       true },
+    { "Anti-AFK",              true },
+    { "Save Config",           hasFiles },
+    { "Custom Logo / Icons",   hasAsset },
+    { "Discord Webhook",       hasReq },
 }
-local core = isfn(fireproximityprompt) and hasConn and isfn(firesignal)
+local core = isfn(fireproximityprompt) and hasConn
 local okCount = 0; for _, f in ipairs(feats) do if f[2] then okCount += 1 end end
 local verdict = core and "FULLY SUPPORTED" or "PARTIAL SUPPORT"
 
